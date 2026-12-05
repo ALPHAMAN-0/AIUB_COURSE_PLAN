@@ -1,31 +1,43 @@
-# Documentation index
+# AIUB Course Planner: documentation
 
-This folder holds the project documentation for the AIUB Course Planner. It follows a docs-as-code approach: the documents live in the repository next to the code they describe.
+The AIUB Course Planner is a browser-only React and Vite app. Students of the three AIUB BSc
+programs (CSE, Data Science, CNCS) use it to pick a career path, tick finished courses, check
+prerequisites and plan semesters. It has no server, and its progress is kept in localStorage.
 
-## What is in this folder
+## The five pillars
 
-| Folder or file | What it holds |
-|----------------|---------------|
-| [architecture/README.md](architecture/README.md) | Architecture documentation in the arc42 structure (12 sections). |
-| [adr/README.md](adr/README.md) | Architecture Decision Records (ADRs): one file per significant decision. |
-| [adr/template.md](adr/template.md) | Blank template for a new ADR. |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix (RTM): requirements linked to design, code and tests. |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The root `README.md` in the repository is the user-facing guide (features, local development, deployment). The root `ARCHITECTURE.md` is an earlier, shorter architecture note. The arc42 pages in this folder go deeper and link to it where relevant.
+## Where to start
 
-## Docs as code
+| You are | Read |
+|---------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-These rules apply to every change in this repository:
+## Other documentation
 
-1. **Docs live in the repo.** Documentation is Markdown in the same repository as the code. There is no separate wiki.
-2. **Diagrams are Mermaid.** Diagrams are written as Mermaid code blocks so they render on GitHub.
-3. **Docs change with the code.** A pull request that changes behaviour, structure, configuration or deployment also updates the affected document.
-4. **New decisions get a new ADR.** An architectural decision is recorded as a new ADR. An accepted ADR is never rewritten. If a decision changes, write a new ADR that supersedes the old one and update the old ADR's status.
-5. **Every new requirement gets an RTM row.** Add a row to [requirements/traceability-matrix.md](requirements/traceability-matrix.md) with its design, implementation and verification links.
-6. **Only real facts.** Document what the code and configuration show. Mark guesses as `(inferred)`.
+These files are outside `docs/`. They are the project's own notes, and they are not changed by
+this documentation:
 
-## Related files outside this folder
-
-- [../README.md](../README.md): user guide and deployment steps.
-- [../ARCHITECTURE.md](../ARCHITECTURE.md): earlier architecture note with a directory map.
+- [../README.md](../README.md): the user guide, with local development and deployment steps.
+- [../ARCHITECTURE.md](../ARCHITECTURE.md): an earlier, shorter architecture note with a directory map.
 - [../CLAUDE.md](../CLAUDE.md): command reference and rules for the development tools.
+- Root notes (`App.md`, `Components.md`, `Entry.md`, `Hooks.md`, `Instruction.md`,
+  `PlannerContext.md`, `ProgramData.md`, `Utils.md`): short notes outside this documentation.
+  Their overlap with these docs is listed as R-14 in [arc42 §11](02-arc42/11-risks-and-technical-debt.md).
+
+## Status
+
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `365481a` | Whole repository. Migrated from the 2026-12-05 layout (`docs/architecture/`, `docs/adr/`, `docs/requirements/`) to the five pillars. Facts re-checked against the code at this commit. |
+| 2026-12-05 | `365481a` | Whole repository. First version, in the older layout. |
